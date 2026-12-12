@@ -14,12 +14,16 @@ database_name.functions()
 
 
 class DB:
-    def __init__(self, path):
-        self.path=path
-        if(os.path.exists(path) and os.path.isfile(path)): 
+
+    def update_dict(self):
             f=open(self.path,"rb")
             self.dict=pickle.load(f)
             f.close()
+
+    def __init__(self, path):
+        self.path=path
+        if(os.path.exists(path) and os.path.isfile(path)): 
+            self.update_dict()
         else:
             print("Not a valid path, creating new file with empty dictionary.")
             self.dict={}
@@ -27,6 +31,7 @@ class DB:
 
 
     def update(self, key, value):
+        self.update_dict()
         if key in self.dict:
             self.dict[key]=value
             self.update_file()
@@ -36,6 +41,7 @@ class DB:
 
 
     def insert(self, key, value): 
+        self.update_dict()
         if key not in self.dict:
             self.dict[key]=value
             self.update_file()
@@ -44,6 +50,8 @@ class DB:
 
 
     def delete(self, key):
+        self.update_dict()
+
         if key in self.dict:
             del(self.dict[key])
             self.update_file()
@@ -52,10 +60,7 @@ class DB:
 
 
     def read(self, key):
-
-        f=open(self.path,"rb")
-        self.dict=pickle.load(f)
-        f.close()
+        self.update_dict()
 
         if key in self.dict:
             return self.dict[key]

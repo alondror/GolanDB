@@ -1,4 +1,3 @@
-import threading
 import db
 import multiprocessing
 
@@ -8,8 +7,8 @@ class SDB:
     
 
     def __init__(self, path):
-        self.semaphore = threading.Semaphore(10)
-        self.mutex = threading.Lock()
+        self.semaphore = multiprocessing.Semaphore(10)
+        self.mutex = multiprocessing.Lock()
         self.db = db.DB(path)
 
 
