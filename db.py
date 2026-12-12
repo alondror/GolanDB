@@ -14,7 +14,7 @@ database_name.functions()
 
 
 class DB:
-    def __init__(self,path):
+    def __init__(self, path):
         self.path=path
         if(os.path.exists(path) and os.path.isfile(path)): 
             f=open(self.path,"rb")
@@ -26,13 +26,13 @@ class DB:
             self.update_file()#update the file in the path
 
 
-    def update(self,key,value):
+    def update(self, key, value):
         if key in self.dict:
             self.dict[key]=value
             self.update_file()
             print(f"Updated value of key '{key}' to: '{value}'")
         else:
-            print("Key not found, use insert to add new key-value pair.")
+            raise KeyError(f"Key '{key}' not found, use insert to add new key-value pair.")
 
 
     def insert(self, key, value): 
@@ -40,7 +40,7 @@ class DB:
             self.dict[key]=value
             self.update_file()
         else:
-            print("Key already exists in the database, use update to update an exisiting key-value pair.")
+            raise KeyError(f"Key '{key}' already exists in the database, use update to update an existing key-value pair.")
 
 
     def delete(self, key):
@@ -48,16 +48,24 @@ class DB:
             del(self.dict[key])
             self.update_file()
         else:
-            print("Key does not exist in database.")
+            raise KeyError(f"Key '{key}' does not exist in database.")
 
 
     def read(self, key):
+
+        f=open(self.path,"rb")
+        self.dict=pickle.load(f)
+        f.close()
+
         if key in self.dict:
-            print(self.dict[key])
+            return self.dict[key]
         else:
-            print("Key does not exist in database.")
+            raise KeyError(f"Key '{key}' does not exist in database.")
 
     def update_file(self):
         f=open(self.path,"wb")
         pickle.dump(self.dict,f)
         f.close()
+
+
+
